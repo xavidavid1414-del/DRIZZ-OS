@@ -14,13 +14,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: devkitpro/devkitarm:20260610
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Build 3DSX
-        run: make -C DRIZZ-PHONE
+      - name: Build with devkitARM
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work/DRIZZ-PHONE \
+            devkitpro/devkitarm:20260610 \
+            make
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
