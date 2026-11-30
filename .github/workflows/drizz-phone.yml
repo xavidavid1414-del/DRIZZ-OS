@@ -1,0 +1,29 @@
+name: DRIZZ PHONE 3DS build
+
+on:
+  push:
+    paths:
+      - 'DRIZZ-PHONE/**'
+      - '.github/workflows/drizz-phone.yml'
+  pull_request:
+    paths:
+      - 'DRIZZ-PHONE/**'
+      - '.github/workflows/drizz-phone.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:20260610
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build 3DSX
+        run: make -C DRIZZ-PHONE
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: drizz-phone-3dsx
+          path: DRIZZ-PHONE/drizz-phone.3dsx
+          if-no-files-found: error
