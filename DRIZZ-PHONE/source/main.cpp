@@ -3,8 +3,11 @@
 
 int main(int argc, char* argv[]) {
     gfxInitDefault();
-    consoleInit(GFX_TOP, NULL);
-    consoleInit(GFX_BOTTOM, NULL);
+
+    PrintConsole topScreen;
+    PrintConsole bottomScreen;
+    consoleInit(GFX_TOP, &topScreen);
+    consoleInit(GFX_BOTTOM, &bottomScreen);
 
     int selected = 0;
     const char* apps[] = {"DRIZZ CHAT", "DRIZZ TIKTOK", "DRIZZ SOCIAL", "SETTINGS"};
