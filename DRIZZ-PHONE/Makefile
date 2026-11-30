@@ -1,8 +1,18 @@
 #---------------------------------------------------------------------------------
 .SUFFIXES:
 
-ifeq ($(strip $(DEVKITPRO)),)
-$(error "Please set DEVKITPRO in your environment. export DEVKITPRO=/opt/devkitpro")
+ifeq ($(strip $(DEVKITARM)),)
+$(error "Please set DEVKITARM in your environment. export DEVKITARM=<path to>devkitARM")
 endif
 
-include $(DEVKITPRO)/libctru/default_rules
+TARGET := drizz-phone
+BUILD := build
+SOURCES := source
+DATA :=
+INCLUDES :=
+GRAPHICS :=
+APP_TITLE := DRIZZ PHONE
+APP_DESCRIPTION := Phone-style homebrew shell for New Nintendo 2DS XL
+APP_AUTHOR := XAVRX
+
+include $(DEVKITARM)/3ds_rules
